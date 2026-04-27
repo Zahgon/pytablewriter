@@ -27,11 +27,11 @@ class ExcelTableWriter(AbstractBinaryTableWriter, metaclass=abc.ABCMeta):
 
     @property
     def format_name(self) -> str:
-        return self.FORMAT_NAME
+        pass
 
     @property
     def workbook(self) -> Optional[ExcelWorkbookInterface]:
-        return self._workbook
+        pass
 
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(**kwargs)
@@ -61,8 +61,7 @@ class ExcelTableWriter(AbstractBinaryTableWriter, metaclass=abc.ABCMeta):
 
         .. note:: |excel_attr|
         """
-
-        return self._first_header_row
+        pass
 
     @property
     def last_header_row(self) -> int:
@@ -70,8 +69,7 @@ class ExcelTableWriter(AbstractBinaryTableWriter, metaclass=abc.ABCMeta):
 
         .. note:: |excel_attr|
         """
-
-        return self._last_header_row
+        pass
 
     @property
     def first_data_row(self) -> int:
@@ -79,8 +77,7 @@ class ExcelTableWriter(AbstractBinaryTableWriter, metaclass=abc.ABCMeta):
 
         .. note:: |excel_attr|
         """
-
-        return self._first_data_row
+        pass
 
     @property
     def last_data_row(self) -> Optional[int]:
@@ -88,8 +85,7 @@ class ExcelTableWriter(AbstractBinaryTableWriter, metaclass=abc.ABCMeta):
 
         .. note:: |excel_attr|
         """
-
-        return self._last_data_row
+        pass
 
     @property
     def first_data_col(self) -> int:
@@ -97,8 +93,7 @@ class ExcelTableWriter(AbstractBinaryTableWriter, metaclass=abc.ABCMeta):
 
         .. note:: |excel_attr|
         """
-
-        return self._first_data_col
+        pass
 
     @property
     def last_data_col(self) -> Optional[int]:
@@ -106,8 +101,7 @@ class ExcelTableWriter(AbstractBinaryTableWriter, metaclass=abc.ABCMeta):
 
         .. note:: |excel_attr|
         """
-
-        return self._last_data_col
+        pass
 
     def is_opened(self) -> bool:
         return self.workbook is not None
@@ -118,13 +112,7 @@ class ExcelTableWriter(AbstractBinaryTableWriter, metaclass=abc.ABCMeta):
 
         :param str file_path: Excel workbook file path to open.
         """
-
-        if self.workbook and self.workbook.file_path == file_path:
-            self._logger.logger.debug(f"workbook already opened: {self.workbook.file_path}")
-            return
-
-        self.close()
-        self._open(file_path)
+        pass
 
     @abc.abstractmethod
     def _open(self, workbook_path: str) -> None:  # pragma: no cover
@@ -185,17 +173,7 @@ class ExcelTableWriter(AbstractBinaryTableWriter, metaclass=abc.ABCMeta):
                 Close the workbook after write.
                 Defaults to |True|.
         """
-
-        if not isinstance(output, str):
-            raise TypeError(f"output must be a str: actual={type(output)}")
-
-        self.open(output)
-        try:
-            self.make_worksheet(self.table_name)
-            self.write_table(**kwargs)
-        finally:
-            if close_after_write:
-                self.close()
+        pass
 
     @abc.abstractmethod
     def _write_header(self) -> None:
@@ -259,7 +237,7 @@ class ExcelXlsTableWriter(ExcelTableWriter):
         self.__col_style_table: dict[int, Any] = {}
 
     def _open(self, workbook_path: str) -> None:
-        self._workbook = ExcelWorkbookXls(workbook_path)
+        pass
 
     def _write_header(self) -> None:
         if not self.is_write_header or typepy.is_empty_sequence(self.headers):
@@ -379,11 +357,11 @@ class ExcelXlsxTableWriter(ExcelTableWriter):
 
     @property
     def __nan_format_property(self) -> dict[str, Union[int, str, bool]]:
-        return self.format_table.get(self.TableFormat.NAN, self.default_format)
+        pass
 
     @property
     def __cell_format_property(self) -> dict[str, Union[int, str, bool]]:
-        return self.format_table.get(self.TableFormat.CELL, self.default_format)
+        pass
 
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(**kwargs)
@@ -399,7 +377,7 @@ class ExcelXlsxTableWriter(ExcelTableWriter):
         self.__col_numprops_table: dict[int, dict[str, str]] = {}
 
     def _open(self, workbook_path: str) -> None:
-        self._workbook = ExcelWorkbookXlsx(workbook_path)
+        pass
 
     def _write_header(self) -> None:
         if not self.is_write_header or typepy.is_empty_sequence(self.headers):

@@ -102,37 +102,27 @@ class ElasticsearchWriter(AbstractTableWriter):
 
     @property
     def format_name(self) -> str:
-        return self.FORMAT_NAME
+        pass
 
     @property
     def support_split_write(self) -> bool:
-        return True
+        pass
 
     @property
     def table_name(self) -> str:
-        return super().table_name
+        pass
 
     @table_name.setter
     def table_name(self, value: str) -> None:
-        from pathvalidate import ErrorReason, ValidationError
-
-        from ..sanitizer import ElasticsearchIndexNameSanitizer
-
-        try:
-            self._table_name = ElasticsearchIndexNameSanitizer(value).sanitize(replacement_text="_")
-        except ValidationError as e:
-            if e.reason is ErrorReason.NULL_NAME:
-                self._table_name = ""
-            else:
-                raise
+        pass
 
     @property
     def index_name(self) -> str:
-        return self.table_name
+        pass
 
     @index_name.setter
     def index_name(self, value: str) -> None:
-        self.table_name = value
+        pass
 
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(**kwargs)

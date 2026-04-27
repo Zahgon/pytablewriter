@@ -13,11 +13,7 @@ from ._sourcecode import SourceCodeTableWriter
 
 
 def js_datetime_formatter(value: datetime) -> str:
-    try:
-        return f'new Date("{value.strftime(DefaultValue.DATETIME_FORMAT):s}")'
-    except ValueError:
-        # the datetime strftime() methods require year >= 1900
-        return f'new Date("{value}")'
+    pass
 
 
 class JavaScriptTableWriter(SourceCodeTableWriter):
@@ -64,23 +60,19 @@ class JavaScriptTableWriter(SourceCodeTableWriter):
 
     @property
     def format_name(self) -> str:
-        return self.FORMAT_NAME
+        pass
 
     @property
     def support_split_write(self) -> bool:
-        return True
+        pass
 
     @property
     def variable_declaration(self) -> str:
-        return self.__variable_declaration
+        pass
 
     @variable_declaration.setter
     def variable_declaration(self, value: str) -> None:
-        value = value.strip().casefold()
-        if value not in self.__VALID_VAR_DECLARATION:
-            raise ValueError("declaration must be either var, let or const")
-
-        self.__variable_declaration = value
+        pass
 
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(**kwargs)
@@ -95,7 +87,7 @@ class JavaScriptTableWriter(SourceCodeTableWriter):
         self.register_trans_func(bool_to_str)
 
     def get_variable_name(self, value: str) -> str:
-        return sanitize_js_var_name(value, "_").casefold()
+        pass
 
     def _write_table(self, **kwargs: Any) -> None:
         if self.is_datetime_instance_formatting:

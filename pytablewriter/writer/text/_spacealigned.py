@@ -25,7 +25,7 @@ class SpaceAlignedTableWriter(CsvTableWriter):
 
     @property
     def format_name(self) -> str:
-        return self.FORMAT_NAME
+        pass
 
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(**kwargs)

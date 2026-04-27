@@ -34,11 +34,11 @@ class VerticalAlign(Enum):
 
     @property
     def align_code(self) -> int:
-        return self.__align_code
+        pass
 
     @property
     def align_str(self) -> str:
-        return self.__align_string
+        pass
 
     def __init__(self, code: int, string: str) -> None:
         self.__align_code = code
@@ -170,55 +170,55 @@ class Style:
 
     @property
     def align(self) -> Align:
-        return self.__align
+        pass
 
     @align.setter
     def align(self, value: Align) -> None:
-        self.__align = value
+        pass
 
     @property
     def vertical_align(self) -> VerticalAlign:
-        return self.__valign
+        pass
 
     @property
     def decoration_line(self) -> DecorationLine:
-        return self.__decoration_line
+        pass
 
     @property
     def font_size(self) -> FontSize:
-        return self.__font_size
+        pass
 
     @property
     def font_style(self) -> FontStyle:
-        return self.__font_style
+        pass
 
     @property
     def font_weight(self) -> FontWeight:
-        return self.__font_weight
+        pass
 
     @property
     def color(self) -> Optional[Color]:
-        return self.__fg_color
+        pass
 
     @property
     def fg_color(self) -> Optional[Color]:
-        return self.__fg_color
+        pass
 
     @property
     def bg_color(self) -> Optional[Color]:
-        return self.__bg_color
+        pass
 
     @property
     def thousand_separator(self) -> ThousandSeparator:
-        return self.__thousand_separator
+        pass
 
     @property
     def padding(self) -> Optional[int]:
-        return self.__padding
+        pass
 
     @padding.setter
     def padding(self, value: Optional[int]) -> None:
-        self.__padding = value
+        pass
 
     def __init__(self, **kwargs: Any) -> None:
         self.__kwargs = kwargs

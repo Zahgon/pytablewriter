@@ -19,11 +19,11 @@ class LtsvTableWriter(CsvTableWriter):
 
     @property
     def format_name(self) -> str:
-        return self.FORMAT_NAME
+        pass
 
     @property
     def support_split_write(self) -> bool:
-        return True
+        pass
 
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(**kwargs)

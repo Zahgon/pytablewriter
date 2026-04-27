@@ -43,11 +43,11 @@ class PythonCodeTableWriter(SourceCodeTableWriter):
 
     @property
     def format_name(self) -> str:
-        return self.FORMAT_NAME
+        pass
 
     @property
     def support_split_write(self) -> bool:
-        return True
+        pass
 
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(**kwargs)
@@ -59,7 +59,7 @@ class PythonCodeTableWriter(SourceCodeTableWriter):
         }
 
     def get_variable_name(self, value: str) -> str:
-        return sanitize_python_var_name(self.table_name, "_").lower()
+        pass
 
     def _write_table(self, **kwargs: Any) -> None:
         if self.is_datetime_instance_formatting:

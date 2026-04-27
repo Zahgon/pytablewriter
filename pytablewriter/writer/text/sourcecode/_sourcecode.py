@@ -27,17 +27,16 @@ class SourceCodeTableWriter(IndentationTextTableWriter):
         """
         str: Return a valid variable name that converted from the |table_name|.
         """
-
-        return self.get_variable_name(self.table_name)
+        pass
 
     @property
     def margin(self) -> int:
-        return self._margin
+        pass
 
     @margin.setter
     def margin(self, value: int) -> None:
         # margin setting must be ignored
-        return
+        pass
 
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(**kwargs)

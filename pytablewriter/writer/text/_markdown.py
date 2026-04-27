@@ -54,11 +54,11 @@ class MarkdownTableWriter(IndentationTextTableWriter):
 
     @property
     def format_name(self) -> str:
-        return self.FORMAT_NAME
+        pass
 
     @property
     def support_split_write(self) -> bool:
-        return True
+        pass
 
     def __init__(self, **kwargs: Any) -> None:
         self.__flavor = normalize_md_flavor(kwargs.pop("flavor", self.DEFAULT_FLAVOR))
@@ -171,8 +171,7 @@ class MarkdownTableWriter(IndentationTextTableWriter):
                 self.write_null_line()
 
     def _write_table_iter(self, **kwargs: Any) -> None:
-        self.__write_chapter()
-        super()._write_table_iter()
+        pass
 
     def __write_chapter(self) -> None:
         if typepy.is_null_string(self.table_name):

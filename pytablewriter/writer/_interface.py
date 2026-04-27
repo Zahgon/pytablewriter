@@ -70,8 +70,7 @@ class TableWriterInterface(metaclass=abc.ABCMeta):
             ``support_split_write`` attribute return |True| if the class
             is supporting this method.
         """
-
-        self._write_table_iter(**kwargs)
+        pass
 
     @abc.abstractmethod
     def _write_table_iter(self, **kwargs: Any) -> None:  # pragma: no cover

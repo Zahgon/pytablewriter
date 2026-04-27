@@ -25,7 +25,7 @@ class SqliteTableWriter(AbstractBinaryTableWriter):
 
     @property
     def format_name(self) -> str:
-        return self.FORMAT_NAME
+        pass
 
     def __init__(self, **kwargs: Any) -> None:
         import copy
@@ -49,17 +49,7 @@ class SqliteTableWriter(AbstractBinaryTableWriter):
 
         :param str file_path: SQLite database file path to open.
         """
-
-        from simplesqlite import SimpleSQLite
-
-        if self.is_opened():
-            if self.stream.database_path == abspath(file_path):
-                self._logger.logger.debug(f"database already opened: {self.stream.database_path}")
-                return
-
-            self.close()
-
-        self._stream = SimpleSQLite(file_path, "w", max_workers=self.max_workers)
+        pass
 
     def dump(self, output: Union[str, IO], close_after_write: bool = True, **kwargs: Any) -> None:
         """Write data to the SQLite database file.
@@ -71,16 +61,7 @@ class SqliteTableWriter(AbstractBinaryTableWriter):
                 Close the output after write.
                 Defaults to |True|.
         """
-
-        if not isinstance(output, str):
-            raise TypeError(f"output must be a str: actual={type(output)}")
-
-        self.open(output)
-        try:
-            self.write_table(**kwargs)
-        finally:
-            if close_after_write:
-                self.close()
+        pass
 
     def _write_table(self, **kwargs: Any) -> None:
         try:

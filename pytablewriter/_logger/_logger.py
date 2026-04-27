@@ -69,49 +69,19 @@ class WriterLogger:
         return False
 
     def logging_start_write(self) -> None:
-        log_entry_list = [
-            self.__get_format_name_message(),
-            self.__get_table_name_message(),
-            f"headers={self.__writer.headers}",
-        ]
-
-        try:
-            log_entry_list.append(f"rows={len(self.__writer.value_matrix)}")
-        except (TypeError, AttributeError):
-            log_entry_list.append("rows=NaN")
-
-        log_entry_list.append(self.__get_typehint_message())
-        log_entry_list.extend(self.__get_extra_log_entry_list())
-
-        self.logger.debug("start write table: {}".format(", ".join(log_entry_list)))
+        pass
 
     def logging_complete_write(self) -> None:
-        log_entry_list = [self.__get_format_name_message(), self.__get_table_name_message()]
-        log_entry_list.extend(self.__get_extra_log_entry_list())
-
-        self.logger.debug("complete write table: {}".format(", ".join(log_entry_list)))
+        pass
 
     def __get_format_name_message(self) -> str:
-        return f"format={self.__writer.format_name:s}"
+        pass
 
     def __get_table_name_message(self) -> str:
-        if self.__writer.table_name:
-            table_name = MultiByteStrDecoder(self.__writer.table_name).unicode_str
-        else:
-            table_name = ""
-
-        return f"table-name='{table_name}'"
+        pass
 
     def __get_extra_log_entry_list(self) -> list[str]:
-        if self.__writer._iter_count is None:
-            return []
-
-        return [f"iteration={self.__writer._iter_count}/{self.__writer.iteration_length}"]
+        pass
 
     def __get_typehint_message(self) -> str:
-        try:
-            return "type-hints={}".format(
-                [type_hint(None, 0).typename for type_hint in self.__writer.type_hints if type_hint]
-            )
-        except (TypeError, AttributeError):
-            return "type-hints=[]"
+        pass

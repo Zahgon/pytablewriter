@@ -46,11 +46,4 @@ def to_error_message(exception_obj: Exception, format_str: Optional[str] = None)
 
 
 def to_debug_message(exception_obj: Exception, format_str: Optional[str] = None) -> str:
-    if not format_str:
-        format_str = debug_message_format
-
-    frame = inspect.currentframe()
-    if frame is None:
-        return str(exception_obj)
-
-    return _to_message(exception_obj, format_str, frame.f_back)
+    pass

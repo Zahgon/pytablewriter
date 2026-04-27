@@ -257,8 +257,7 @@ class TableFormat(enum.Enum):
         """
         List[str]: Names associated with the table format.
         """
-
-        return self.__names
+        pass
 
     @property
     def writer_class(self) -> type[AbstractTableWriter]:
@@ -273,16 +272,14 @@ class TableFormat(enum.Enum):
         """
         FormatAttr: Table attributes bitmap.
         """
-
-        return self.__format_attribute
+        pass
 
     @property
     def file_extensions(self) -> list[str]:
         """
         List[str]: File extensions associated with the table format.
         """
-
-        return self.__file_extensions
+        pass
 
     def __init__(
         self,
@@ -324,14 +321,7 @@ class TableFormat(enum.Enum):
         Returns:
             Optional[TableFormat]: A table format enum value corresponding to the ``format_name``.
         """
-
-        format_name = format_name.casefold().strip()
-
-        for table_format in TableFormat:
-            if format_name in table_format.names:
-                return table_format
-
-        return None
+        pass
 
     @classmethod
     def from_file_extension(cls, file_extension: str) -> Optional["TableFormat"]:
@@ -344,11 +334,4 @@ class TableFormat(enum.Enum):
             Optional[TableFormat]:
                 A table format enum value corresponding to the ``file_extension``.
         """
-
-        ext = file_extension.lower().strip().lstrip(".")
-
-        for table_format in TableFormat:
-            if ext in table_format.file_extensions:
-                return table_format
-
-        return None
+        pass

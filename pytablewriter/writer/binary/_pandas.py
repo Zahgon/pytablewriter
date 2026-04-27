@@ -19,11 +19,11 @@ class PandasDataFramePickleWriter(AbstractBinaryTableWriter):
 
     @property
     def format_name(self) -> str:
-        return self.FORMAT_NAME
+        pass
 
     @property
     def support_split_write(self) -> bool:
-        return False
+        pass
 
     def __init__(self, **kwargs: Any) -> None:
         import copy
@@ -44,7 +44,7 @@ class PandasDataFramePickleWriter(AbstractBinaryTableWriter):
         return self.__filepath is not None
 
     def open(self, file_path: str) -> None:
-        self.__filepath = file_path
+        pass
 
     def close(self) -> None:
         super().close()
@@ -56,16 +56,7 @@ class PandasDataFramePickleWriter(AbstractBinaryTableWriter):
         Args:
             output (str): Path to an output DataFrame pickle file.
         """
-
-        if not isinstance(output, str):
-            raise TypeError(f"output must be a str: actual={type(output)}")
-
-        self.open(output)
-        try:
-            self.write_table(**kwargs)
-        finally:
-            if close_after_write:
-                self.close()
+        pass
 
     def _verify_stream(self) -> None:
         pass
@@ -96,4 +87,4 @@ class PandasDataFramePickleWriter(AbstractBinaryTableWriter):
         table_data.as_dataframe().to_pickle(self.__filepath)
 
     def _write_table_iter(self, **kwargs: Any) -> None:
-        self._write_table(**kwargs)
+        pass

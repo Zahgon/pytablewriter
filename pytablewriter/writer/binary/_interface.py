@@ -22,7 +22,7 @@ class BinaryWriterInterface(metaclass=abc.ABCMeta):
 class AbstractBinaryTableWriter(AbstractTableWriter, BinaryWriterInterface):
     @property
     def stream(self) -> Any:
-        return self._stream
+        pass
 
     @stream.setter
     def stream(self, value: Any) -> None:
@@ -32,7 +32,7 @@ class AbstractBinaryTableWriter(AbstractTableWriter, BinaryWriterInterface):
 
     @property
     def support_split_write(self) -> bool:
-        return True
+        pass
 
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(**kwargs)

@@ -37,11 +37,11 @@ class ExcelWorkbookInterface(metaclass=abc.ABCMeta):
 class ExcelWorkbook(ExcelWorkbookInterface):
     @property
     def workbook(self) -> Any:
-        return self._workbook
+        pass
 
     @property
     def file_path(self) -> Optional[str]:
-        return self._file_path
+        pass
 
     def _clear(self) -> None:
         self._workbook = None
@@ -63,13 +63,7 @@ class ExcelWorkbookXls(ExcelWorkbook):
         self.open(file_path)
 
     def open(self, file_path: str) -> None:
-        try:
-            import xlwt
-        except ImportError:
-            warnings.warn(import_error_msg_template.format("excel"))
-            raise
-
-        self._workbook = xlwt.Workbook()
+        pass
 
     def close(self) -> None:
         if self.workbook is None:
@@ -110,13 +104,7 @@ class ExcelWorkbookXlsx(ExcelWorkbook):
         self.open(file_path)
 
     def open(self, file_path: str) -> None:
-        try:
-            import xlsxwriter
-        except ImportError:
-            warnings.warn(import_error_msg_template.format("excel"))
-            raise
-
-        self._workbook = xlsxwriter.Workbook(file_path)
+        pass
 
     def close(self) -> None:
         if self.workbook is None:

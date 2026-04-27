@@ -21,11 +21,11 @@ class JsonLinesTableWriter(JsonTableWriter):
 
     @property
     def format_name(self) -> str:
-        return self.FORMAT_NAME
+        pass
 
     @property
     def support_split_write(self) -> bool:
-        return True
+        pass
 
     def write_table(self, **kwargs: Any) -> None:
         """

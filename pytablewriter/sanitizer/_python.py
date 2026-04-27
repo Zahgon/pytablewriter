@@ -57,15 +57,15 @@ class PythonVarNameSanitizer(VarNameSanitizer):
 
     @property
     def reserved_keywords(self) -> list[str]:
-        return self.__PYTHON_RESERVED_KEYWORDS + self.__PYTHON_BUILTIN_CONSTANTS
+        pass
 
     @property
     def _invalid_var_name_head_re(self) -> Pattern[str]:
-        return self.__RE_INVALID_VAR_NAME_HEAD
+        pass
 
     @property
     def _invalid_var_name_re(self) -> Pattern[str]:
-        return self.__RE_INVALID_VAR_NAME
+        pass
 
 
 def validate_python_var_name(var_name: str) -> None:

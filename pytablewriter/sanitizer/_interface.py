@@ -23,7 +23,7 @@ class NameSanitizer(metaclass=abc.ABCMeta):
 
     @property
     def _str(self) -> str:
-        return str(self._value)
+        pass
 
     def __init__(self, value: str) -> None:
         self._validate_null_string(value)

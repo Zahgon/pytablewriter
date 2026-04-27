@@ -24,11 +24,11 @@ class NullTableWriter(IndentationInterface, TextWriterInterface, TableWriterInte
 
     @property
     def format_name(self) -> str:
-        return self.FORMAT_NAME
+        pass
 
     @property
     def support_split_write(self) -> bool:
-        return True
+        pass
 
     def set_indent_level(self, indent_level: int) -> None:
         pass

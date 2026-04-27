@@ -56,10 +56,7 @@ _ts_to_flag: dict[ThousandSeparator, int] = {
 
 
 def header_style_filter(cell: Cell, **kwargs: Any) -> Optional[Style]:
-    if cell.is_header_row():
-        return Style(align=Align.CENTER)
-
-    return None
+    pass
 
 
 DEFAULT_STYLE_FILTERS: list[StyleFilterFunc] = [header_style_filter]
@@ -164,21 +161,15 @@ class AbstractTableWriter(TableWriterInterface, metaclass=abc.ABCMeta):
     @property
     def table_format(self) -> "TableFormat":
         """TableFormat: Get the format of the writer."""
-
-        from .._table_format import TableFormat
-
-        table_format = TableFormat.from_name(self.format_name)
-        assert table_format
-
-        return table_format
+        pass
 
     @property
     def stream(self) -> Any:
-        return self._stream
+        pass
 
     @stream.setter
     def stream(self, value: Any) -> None:
-        self._stream = value
+        pass
 
     @abc.abstractmethod
     def _write_table(self, **kwargs: Any) -> None:
@@ -258,23 +249,11 @@ class AbstractTableWriter(TableWriterInterface, metaclass=abc.ABCMeta):
         self.__clear_preprocess()
 
     def _repr_html_(self) -> str:
-        from .text._html import HtmlTableWriter
-
-        writer = HtmlTableWriter(
-            table_name=self.table_name,
-            headers=self.headers,
-            value_matrix=self.value_matrix,
-            column_styles=self.column_styles,
-            colorize_terminal=self.colorize_terminal,
-            enable_ansi_escape=self.enable_ansi_escape,
-        )
-        writer._dp_extractor = self._dp_extractor
-
-        return writer.dumps()
+        pass
 
     @property
     def value_preprocessor(self) -> Preprocessor:
-        return self._dp_extractor.preprocessor
+        pass
 
     def __clear_preprocess_status(self) -> None:
         self._is_complete_table_dp_preprocess = False
@@ -300,45 +279,33 @@ class AbstractTableWriter(TableWriterInterface, metaclass=abc.ABCMeta):
 
     @property
     def is_formatting_float(self) -> bool:
-        return self._dp_extractor.is_formatting_float
+        pass
 
     @is_formatting_float.setter
     def is_formatting_float(self, value: bool) -> None:
-        if self._dp_extractor.is_formatting_float == value:
-            return
-
-        self._dp_extractor.is_formatting_float = value
-        self.__clear_preprocess()
+        pass
 
     @property
     def max_workers(self) -> int:
-        return self._dp_extractor.max_workers
+        pass
 
     @max_workers.setter
     def max_workers(self, value: int) -> None:
-        self._dp_extractor.max_workers = value
+        pass
 
     @property
     def tabledata(self) -> TableData:
         """tabledata.TableData: Get tabular data of the writer."""
-
-        return TableData(
-            self.table_name,
-            self.headers,
-            self.value_matrix,
-            max_workers=self.max_workers,
-            max_precision=self._dp_extractor.max_precision,
-        )
+        pass
 
     @property
     def table_name(self) -> str:
         """str: Name of a table."""
-
-        return self._table_name
+        pass
 
     @table_name.setter
     def table_name(self, value: str) -> None:
-        self._table_name = value
+        pass
 
     @property
     def type_hints(self) -> list[TypeHint]:
@@ -378,100 +345,53 @@ class AbstractTableWriter(TableWriterInterface, metaclass=abc.ABCMeta):
             - :ref:`example-type-hint-js`
             - :ref:`example-type-hint-python`
         """
-
-        return self._dp_extractor.column_type_hints
+        pass
 
     @type_hints.setter
     def type_hints(self, value: Sequence[Union[str, TypeHint]]) -> None:
-        hints = list(value)
-        if self.type_hints == hints:
-            return
-
-        self.__set_type_hints(hints)
-        self.__clear_preprocess()
+        pass
 
     @property
     def default_style(self) -> Style:
         """Style: Default |Style| of table cells."""
-
-        return self.__default_style
+        pass
 
     @default_style.setter
     def default_style(self, style: Optional[Style]) -> None:
-        if style is None:
-            style = Style()
-
-        if not isinstance(style, Style):
-            raise TypeError("default_style must be a Style instance")
-
-        try:
-            if self.__default_style == style:
-                return
-        except AttributeError:
-            # not yet initialized
-            pass
-
-        self.__default_style = style
-        self._dp_extractor.default_format_flags = _ts_to_flag[
-            self.__default_style.thousand_separator
-        ]
-        self.__clear_preprocess()
+        pass
 
     @property
     def column_styles(self) -> list[Optional[Style]]:
         """List[Optional[Style]]: |Style| for each column."""
-
-        return self.__col_style_list
+        pass
 
     @column_styles.setter
     def column_styles(self, value: Sequence[Optional[Style]]) -> None:
-        if self.__col_style_list == value:
-            return
-
-        self.__col_style_list = list(value)
-
-        if self.__col_style_list:
-            self._dp_extractor.format_flags_list = [
-                _ts_to_flag[self._get_col_style(col_idx).thousand_separator]
-                for col_idx in range(len(self.__col_style_list))
-            ]
-        else:
-            self._dp_extractor.format_flags_list = []
-
-        self.__clear_preprocess()
+        pass
 
     @property
     def colorize_terminal(self) -> bool:
-        return self.__colorize_terminal
+        pass
 
     @colorize_terminal.setter
     def colorize_terminal(self, value: bool) -> None:
-        if self.__colorize_terminal == value:
-            return
-
-        self.__colorize_terminal = value
-        self.__clear_preprocess()
+        pass
 
     @property
     def enable_ansi_escape(self) -> bool:
-        return self.__enable_ansi_escape
+        pass
 
     @enable_ansi_escape.setter
     def enable_ansi_escape(self, value: bool) -> None:
-        if self.__enable_ansi_escape == value:
-            return
-
-        self.__enable_ansi_escape = value
-        self.__clear_preprocess()
+        pass
 
     @property
     def _quoting_flags(self) -> dict[Typecode, bool]:
-        return self._dp_extractor.quoting_flags
+        pass
 
     @_quoting_flags.setter
     def _quoting_flags(self, value: dict[Typecode, bool]) -> None:
-        self._dp_extractor.quoting_flags = value
-        self.__clear_preprocess()
+        pass
 
     def add_style_filter(self, style_filter: StyleFilterFunc) -> None:
         """Add a style filter function to the writer.
@@ -509,22 +429,11 @@ class AbstractTableWriter(TableWriterInterface, metaclass=abc.ABCMeta):
 
     def clear_theme(self) -> None:
         """Remove all of the style filters."""
-
-        if not self._style_filters:
-            return
-
-        self._style_filters = copy.deepcopy(DEFAULT_STYLE_FILTERS)
-        self._check_style_filter_kwargs_funcs = []
-        self.__clear_preprocess()
+        pass
 
     def enable_style_filter(self) -> None:
         """Enable style filters."""
-
-        if self._enable_style_filter is True:
-            return
-
-        self._enable_style_filter = True
-        self.__clear_preprocess()
+        pass
 
     def disable_style_filter(self, clear_filters: bool = False) -> None:
         """Disable style filters.
@@ -534,16 +443,7 @@ class AbstractTableWriter(TableWriterInterface, metaclass=abc.ABCMeta):
                 If |True|, clear all of the style filters.
                 Defaults to |False|.
         """
-
-        if clear_filters:
-            self.clear_theme()
-            return
-
-        if self._enable_style_filter is False:
-            return
-
-        self._enable_style_filter = False
-        self.__clear_preprocess()
+        pass
 
     def set_style(self, column: Union[str, int], style: Style) -> None:
         """Set |Style| for a specific column.
@@ -557,30 +457,7 @@ class AbstractTableWriter(TableWriterInterface, metaclass=abc.ABCMeta):
         Raises:
             ValueError: Raised when the column specifier is invalid.
         """
-
-        column_idx = None
-
-        while len(self.headers) > len(self.__col_style_list):
-            self.__col_style_list.append(None)
-
-        if isinstance(column, int):
-            column_idx = column
-        elif isinstance(column, str):
-            try:
-                column_idx = self.headers.index(column)
-            except ValueError:
-                pass
-
-        if column_idx is not None:
-            self.__col_style_list[column_idx] = style
-            self.__clear_preprocess()
-            self._dp_extractor.format_flags_list = [
-                _ts_to_flag[self._get_col_style(col_idx).thousand_separator]
-                for col_idx in range(len(self.__col_style_list))
-            ]
-            return
-
-        raise ValueError(f"column must be an int or string: actual={column}")
+        pass
 
     def set_theme(self, theme: str, **kwargs: Any) -> None:
         """Set style filters for a theme.
@@ -740,22 +617,7 @@ class AbstractTableWriter(TableWriterInterface, metaclass=abc.ABCMeta):
         :Dependency Packages:
             - `pytablereader <https://github.com/thombashi/pytablereader>`__
         """
-
-        import pytablereader as ptr
-
-        loader = ptr.CsvTableTextLoader(csv_source, quoting_flags=self._quoting_flags)
-        loader.delimiter = delimiter
-        try:
-            for table_data in loader.load():
-                self.from_tabledata(table_data, is_overwrite_table_name=False)
-            return
-        except ptr.DataError:
-            pass
-
-        loader = ptr.CsvTableFileLoader(csv_source, quoting_flags=self._quoting_flags)
-        loader.delimiter = delimiter
-        for table_data in loader.load():
-            self.from_tabledata(table_data)
+        pass
 
     def from_dataframe(
         self,
@@ -823,32 +685,13 @@ class AbstractTableWriter(TableWriterInterface, metaclass=abc.ABCMeta):
                 If |True|, add a column of ``index`` of the ``series``.
                 Defaults to |True|.
         """
-
-        if series.name:
-            self.headers = [str(series.name)]
-        else:
-            self.headers = ["value"]
-
-        self.type_hints = [extract_typepy_from_dtype(series.dtype)]
-
-        if add_index_column:
-            self.headers = [""] + self.headers
-            if self.type_hints:
-                self.type_hints = [None] + self.type_hints
-            self.value_matrix = [
-                [index] + [value] for index, value in zip(series.index.tolist(), series.tolist())
-            ]
-        else:
-            self.value_matrix = [[value] for value in series.tolist()]
+        pass
 
     def from_tablib(self, tablib_dataset: "tablib.Dataset") -> None:
         """
         Set tabular attributes to the writer from :py:class:`tablib.Dataset`.
         """
-
-        if tablib_dataset.headers:
-            self.headers = tablib_dataset.headers
-        self.value_matrix = [row for row in tablib_dataset]
+        pass
 
     def from_writer(
         self, writer: "AbstractTableWriter", is_overwrite_table_name: bool = True
@@ -918,70 +761,7 @@ class AbstractTableWriter(TableWriterInterface, metaclass=abc.ABCMeta):
             self._write_table(**kwargs)
 
     def _write_table_iter(self, **kwargs: Any) -> None:
-        if not self.support_split_write:
-            raise NotSupportedError("the class not supported the write_table_iter method")
-
-        self._verify_style_filter_kwargs()
-        self._verify_table_name()
-        self._verify_stream()
-
-        if all(
-            [typepy.is_empty_sequence(self.headers), typepy.is_empty_sequence(self.value_matrix)]
-        ):
-            self._logger.logger.debug("no tabular data found")
-            return
-
-        self._verify_header()
-
-        self._logger.logger.debug(f"_write_table_iter: iteration-length={self.iteration_length:d}")
-
-        stash_is_write_header = self.is_write_header
-        stach_is_write_opening_row = self.is_write_opening_row
-        stash_is_write_closing_row = self.is_write_closing_row
-
-        try:
-            self.is_write_closing_row = False
-            self._iter_count = 1
-
-            for work_matrix in self.value_matrix:
-                is_final_iter = all(
-                    [self.iteration_length > 0, self._iter_count >= self.iteration_length]
-                )
-
-                if is_final_iter:
-                    self.is_write_closing_row = True
-
-                self.__set_value_matrix(work_matrix)
-                self.__clear_preprocess_status()
-
-                with self._logger:
-                    self._write_table(**kwargs)
-
-                    if not is_final_iter:
-                        self._write_value_row_separator()
-
-                self.is_write_opening_row = False
-                self.is_write_header = False
-
-                self.write_callback(self._iter_count, self.iteration_length)
-
-                # update typehint for the next iteration
-                """
-                if self.type_hints is None:
-                    self.__set_type_hints([
-                        column_dp.type_class for column_dp in self._column_dp_list
-                    ])
-                """
-
-                if is_final_iter:
-                    break
-
-                self._iter_count += 1
-        finally:
-            self.is_write_header = stash_is_write_header
-            self.is_write_opening_row = stach_is_write_opening_row
-            self.is_write_closing_row = stash_is_write_closing_row
-            self._iter_count = None
+        pass
 
     def _get_padding_len(
         self, column_dp: ColumnDataProperty, value_dp: Optional[DataProperty] = None

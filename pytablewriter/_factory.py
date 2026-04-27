@@ -65,35 +65,7 @@ class TableWriterFactory:
         :raises pytablewriter.WriterNotFoundError:
             |WriterNotFoundError_desc| the file extension.
         """
-
-        ext: Final = os.path.splitext(file_extension)[1]
-        if typepy.is_null_string(ext):
-            file_extension = file_extension
-        else:
-            file_extension = ext
-
-        file_extension = file_extension.lstrip(".").lower()
-
-        for table_format in TableFormat:
-            if file_extension not in table_format.file_extensions:
-                continue
-
-            if table_format.format_attribute & FormatAttr.SECONDARY_EXT:
-                continue
-
-            logger.debug(f"create a {table_format.writer_class} instance")
-
-            return table_format.writer_class(**kwargs)  # type: ignore
-
-        raise WriterNotFoundError(
-            "\n".join(
-                [
-                    f"{file_extension:s} (unknown file extension).",
-                    "",
-                    "acceptable file extensions are: {}.".format(", ".join(cls.get_extensions())),
-                ]
-            )
-        )
+        pass
 
     @classmethod
     def create_from_format_name(cls, format_name: str, **kwargs: Any) -> AbstractTableWriter:
@@ -265,10 +237,4 @@ class TableWriterFactory:
                 xlsx
                 yml
         """
-
-        file_extension_set = set()
-        for table_format in TableFormat:
-            for file_extension in table_format.file_extensions:
-                file_extension_set.add(file_extension)
-
-        return sorted(list(file_extension_set))
+        pass

@@ -155,18 +155,11 @@ class TextTableWriter(AbstractTableWriter, TextWriterInterface):
 
     @property
     def margin(self) -> int:
-        return self._margin
+        pass
 
     @margin.setter
     def margin(self, value: int) -> None:
-        if value < 0:
-            raise ValueError("margin value must be zero or greater")
-
-        if self._margin == value:
-            return
-
-        self._margin = value
-        self._clear_preprocess()
+        pass
 
     def _init_cross_point_maps(self) -> None:
         self.__cross_point_maps = {
@@ -222,14 +215,7 @@ class TextTableWriter(AbstractTableWriter, TextWriterInterface):
 
     def clear_theme(self) -> None:
         """Remove all of the style filters."""
-
-        super().clear_theme()
-
-        if not self._col_separator_style_filters:
-            return
-
-        self._col_separator_style_filters = []
-        self._clear_preprocess()
+        pass
 
     def write_null_line(self) -> None:
         """
@@ -269,24 +255,7 @@ class TextTableWriter(AbstractTableWriter, TextWriterInterface):
                 Close the output after write.
                 Defaults to |True|.
         """
-
-        try:
-            output.write  # type: ignore
-            self.stream = output
-        except AttributeError:
-            self.stream = open(output, "w", encoding="utf-8")  # type: ignore
-
-        stash = self.enable_ansi_escape
-        self.enable_ansi_escape = False
-
-        try:
-            self.write_table(**kwargs)
-        finally:
-            if close_after_write:
-                self.stream.close()  # type: ignore
-                self.stream = sys.stdout
-
-            self.enable_ansi_escape = stash
+        pass
 
     def dumps(self, **kwargs: Any) -> str:
         """Get rendered tabular text from the table data.
@@ -343,9 +312,7 @@ class TextTableWriter(AbstractTableWriter, TextWriterInterface):
         return TextStyler(writer)
 
     def _write_table_iter(self, **kwargs: Any) -> None:
-        super()._write_table_iter()
-        if self.is_write_null_line_after_table:
-            self.write_null_line()
+        pass
 
     def _write_table(self, **kwargs: Any) -> None:
         self._preprocess()

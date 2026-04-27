@@ -17,12 +17,12 @@ class ElasticsearchIndexNameSanitizer(VarNameSanitizer):
 
     @property
     def reserved_keywords(self) -> list[str]:
-        return []
+        pass
 
     @property
     def _invalid_var_name_head_re(self) -> Pattern[str]:
-        return self.__RE_INVALID_INDEX_NAME_HEAD
+        pass
 
     @property
     def _invalid_var_name_re(self) -> Pattern[str]:
-        return self.__RE_INVALID_INDEX_NAME
+        pass
